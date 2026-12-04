@@ -19,7 +19,7 @@
 # uv and bun publish linux/amd64 and linux/arm64 only, which caps this image
 # at those two platforms.
 # ---------------------------------------------------------------------------
-FROM ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
 FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS bun
 
@@ -27,7 +27,7 @@ FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f1456
 # ----------------------------------------------------------------------------
 # Source: one shallow clone of the pinned tag, shared by the web and Go stages.
 # ----------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.4-alpine3.24@sha256:3639a8b3e4cc482b070661c2b0e342ed633fd4a982c083b92738f168d9a9b273 AS src
+FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.4-alpine3.24@sha256:85d8a2f69cbe03888be804a14a9bd8bf1a41be6f56edd7ae7d1c2bf43880cbfd AS src
 
 ARG BUILD_VERSION
 ARG GIT_URL=https://github.com/BaaRai/ARTEX.git
@@ -60,7 +60,7 @@ RUN bun install --ignore-scripts \
 # Go binary with the UI embedded (-tags embedui), same flags as upstream's
 # build.sh. CGO-free, so it cross-compiles to $TARGETARCH without QEMU.
 # ----------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.4-alpine3.24@sha256:3639a8b3e4cc482b070661c2b0e342ed633fd4a982c083b92738f168d9a9b273 AS build
+FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.4-alpine3.24@sha256:85d8a2f69cbe03888be804a14a9bd8bf1a41be6f56edd7ae7d1c2bf43880cbfd AS build
 
 ARG BUILD_VERSION
 ARG TARGETOS
@@ -87,7 +87,7 @@ RUN go build -v -tags embedui -trimpath \
 # tag, checked against the expected commit. legba is not upstream's: bbot's
 # legba module needs it and cannot fetch it itself on amd64 (see below).
 # ----------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM ubuntu:26.10@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd AS tools
+FROM --platform=$BUILDPLATFORM ubuntu:27.04@sha256:158da66495647cbf4d8b6d341dcb76e7d85f97baa4e3e86712817d50692d392c AS tools
 
 ARG TARGETARCH
 ARG DEBIAN_FRONTEND=noninteractive
@@ -164,7 +164,7 @@ RUN set -eux; \
 # CPython's GUI parts (tkinter, Tcl/Tk, IDLE, turtle) are dropped: nothing in
 # a headless image can use them.
 # ----------------------------------------------------------------------------
-FROM ubuntu:26.10@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd AS python
+FROM ubuntu:27.04@sha256:158da66495647cbf4d8b6d341dcb76e7d85f97baa4e3e86712817d50692d392c AS python
 
 ARG PYTHON_VERSION
 ARG BBOT_VERSION
@@ -252,7 +252,7 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
 # on bun. Headless browsing needs neither the Widevine DRM module nor UI
 # translations, so those go (Chromium falls back to en-US).
 # ----------------------------------------------------------------------------
-FROM ubuntu:26.10@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd AS playwright
+FROM ubuntu:27.04@sha256:158da66495647cbf4d8b6d341dcb76e7d85f97baa4e3e86712817d50692d392c AS playwright
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG PLAYWRIGHT_MCP_VERSION
@@ -286,7 +286,7 @@ RUN --mount=from=bun,source=/usr/local/bin/bun,target=/usr/local/bin/bun \
 # ----------------------------------------------------------------------------
 # Runtime
 # ----------------------------------------------------------------------------
-FROM ubuntu:26.10@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd
+FROM ubuntu:27.04@sha256:158da66495647cbf4d8b6d341dcb76e7d85f97baa4e3e86712817d50692d392c
 
 LABEL org.opencontainers.image.authors="Jauder Ho <jauderho@users.noreply.github.com>"
 LABEL org.opencontainers.image.url="https://github.com/jauderho/dockerfiles"
