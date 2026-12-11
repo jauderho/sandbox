@@ -578,7 +578,7 @@ wheels = [
 
 [[package]]
 name = "docling-parse"
-version = "7.29.0"
+version = "7.29.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docling-core" },
@@ -586,13 +586,13 @@ dependencies = [
     { name = "pydantic" },
     { name = "pywin32", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ff/e9/f3b40edceab586c7ff39448f26e1f7e689bc87614894ae63d9845558ec28/docling_parse-7.29.0.tar.gz", hash = "sha256:c69d63f1383a69bd476202698eb56844284196be18c7f32effc3d72ed1faac6a", size = 7557558, upload-time = "2026-12-08T14:17:12.708Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/54/5c/ef8ee4b59a2ee41b3d006624e11b7872a2b6c17582c91b6a8128fa592cb0/docling_parse-7.29.1.tar.gz", hash = "sha256:ba75177b38aecae9849e1bb7d8b0b078017e54abc6e6df349035dcd89d995ec9", size = 7562512, upload-time = "2026-12-11T14:33:28.038Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0c/1d/fae14adb24f9153f55cfe6dbc28634888dd86a7f981498e08a592499517b/docling_parse-7.29.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:0f0391c973ab4f0a5644d389aa77b4707342cfe0c65ccda6f7993474e937b6d2", size = 10364295, upload-time = "2026-12-08T14:16:21.651Z" },
-    { url = "https://files.pythonhosted.org/packages/dc/71/3a7516ebfada4d7e292b24fc68d06cd1649cb52b7212f34750a516615da6/docling_parse-7.29.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9e7e172976b37d6f55d81bc4dd771c785c7f71815d9eb0da5a6a06ca68ac0d25", size = 11173393, upload-time = "2026-12-08T14:16:23.794Z" },
-    { url = "https://files.pythonhosted.org/packages/4c/31/62861aab57649bb0990645b0cfa7dec7d469d9e01e4ea8a4601fcbf60232/docling_parse-7.29.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a409d825535d23b71227c15ac29d0e8787198118e1c6f2f98973894e54f2de32", size = 11666709, upload-time = "2026-12-08T14:16:26.132Z" },
-    { url = "https://files.pythonhosted.org/packages/b6/bb/7e707be7c69cff78fed6eac0c2372a9c1f06550fb8bb52a64c7d958452ac/docling_parse-7.29.0-cp312-cp312-win_amd64.whl", hash = "sha256:726216aa67d0ee16d2c8e1c1ea8f1dca3eb2def6fad4fa8353cb6137f62bd159", size = 12685765, upload-time = "2026-12-08T14:16:28.517Z" },
-    { url = "https://files.pythonhosted.org/packages/79/81/cbe1ea00f6d019d1bbe7747fd2e5ca2e35b7a388c4ab79094969a3bc4879/docling_parse-7.29.0-cp312-cp312-win_arm64.whl", hash = "sha256:400425d8722763b0540d012b5462b65992b5e584a8d5ae0bf8c74b0fae28814e", size = 9871529, upload-time = "2026-12-08T14:16:31.125Z" },
+    { url = "https://files.pythonhosted.org/packages/93/1a/020d999c3f24b33531f56f42e72ef3894d1a568b187fb456c95598f12c22/docling_parse-7.29.1-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:6c2d34b88c3fba6349327a18a4e87908a1d9192aced7b09a7e1f97a9487352d5", size = 10371846, upload-time = "2026-12-11T14:32:45.864Z" },
+    { url = "https://files.pythonhosted.org/packages/94/f5/87acad81f2ba291643707234c664473b49d430613faf80819eed385c0f42/docling_parse-7.29.1-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2867790aa094d4c70543be557ced1459b72d40dc5a6c7668910b0b07679060c2", size = 11180445, upload-time = "2026-12-11T14:32:48.116Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/b7/63325cb92d9eec3ee761a2958e3a5fc95661bab53545d2d919237d02c671/docling_parse-7.29.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:84439d324a8b9fbda2ca0536d17555975bed95514a8506aa751325773bd8b1d1", size = 11673553, upload-time = "2026-12-11T14:32:50.528Z" },
+    { url = "https://files.pythonhosted.org/packages/73/f9/4ff25a16fcccd2c6ff634061d6175fac63718c55cdbf8aeca0acea66b0b7/docling_parse-7.29.1-cp312-cp312-win_amd64.whl", hash = "sha256:800748997c84079ac63bfec1da64e526b0d922d8548b3a816150fb9b23df22fd", size = 12691328, upload-time = "2026-12-11T14:32:52.603Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/20/c5b9c9b957a3ae0e80885e189574db10cb8bd4963da224051f9ccb4a4c33/docling_parse-7.29.1-cp312-cp312-win_arm64.whl", hash = "sha256:b44c8c4f5eb4430d7ddac2f20bdbf13870c582bb34a73d4846f4803e3546be3a", size = 9873881, upload-time = "2026-12-11T14:32:54.641Z" },
 ]
 
 [[package]]
@@ -723,11 +723,11 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "4.5.0"
+version = "4.5.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/4b/bc/d42fd37c75c77f88321b43999f4240b61e3366714aeae101ac816666d275/filelock-4.5.0.tar.gz", hash = "sha256:1b2ac1aef79147ee7493314a3e2699cf5d84987f18880b3fd6454fbd16c65a7b", size = 765966, upload-time = "2026-12-10T23:09:43.453Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/62/2b/b397e0df0d9245c76d36a1cf494542bf4740cdfef8ffa9740cf7021e296d/filelock-4.5.1.tar.gz", hash = "sha256:12898bdcbcf55f9e8aaca891edb9d8005cec14e6526e5f8e76d35046e168d405", size = 766204, upload-time = "2026-12-11T17:50:56.656Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/ca/62b2275000737a823460bde3e9f89173726738fb2303a68a2a6742dd42a2/filelock-4.5.0-py3-none-any.whl", hash = "sha256:a8ddb01559ffd4c9c946fca85ab44e6f02510d6274b95a6a6c465644b953fa36", size = 249200, upload-time = "2026-12-10T23:09:41.781Z" },
+    { url = "https://files.pythonhosted.org/packages/44/5d/bbfbb4081910aea682908901ccceb34158e6bc97f575c75e9841b4037946/filelock-4.5.1-py3-none-any.whl", hash = "sha256:45cc800b5371a30a688357e39462584ea36dfacc1409aa6e9fc384de395922aa", size = 249241, upload-time = "2026-12-11T17:50:54.995Z" },
 ]
 
 [[package]]
@@ -2411,7 +2411,7 @@ wheels = [
 
 [[package]]
 name = "posthog"
-version = "8.16.0"
+version = "8.16.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "distro" },
@@ -2419,9 +2419,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6a/71/a6c350252273e8aa50414b64d8d603eb135b135b10dc53b359d69dbfa263/posthog-8.16.0.tar.gz", hash = "sha256:b1625fb51fcc3bbb0827bb6dbc7a8c2ab48e6e8b2545ee876dc133ca3121f1e2", size = 596260, upload-time = "2026-12-10T12:40:58.383Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/04/db/b2d99ce18be032352df2864f9a1524aeb199b6cab6b7dc39b7abf85be0ac/posthog-8.16.1.tar.gz", hash = "sha256:fb5123808ecfe8063f9dc2df85d2a8d747f02264862a1555acf298057ef4c105", size = 597428, upload-time = "2026-12-11T06:40:52.583Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ad/71/825ac5b513e98af8d2b7942881cb6be2ba120807697f57732529afc0e3e5/posthog-8.16.0-py3-none-any.whl", hash = "sha256:9cb3cab952ab1757cef3284d02b5af93cb89cee03a99743f13289481bbc59214", size = 678743, upload-time = "2026-12-10T12:40:56.678Z" },
+    { url = "https://files.pythonhosted.org/packages/38/61/6e971b0c8a0ef74c25311f05247dd8528e4b86f087143671b3c5a662073f/posthog-8.16.1-py3-none-any.whl", hash = "sha256:1c7baaccc0e58e76d184429c8979d15962c87444031e882895ce0440a449fbb3", size = 679844, upload-time = "2026-12-11T06:40:50.182Z" },
 ]
 
 [[package]]
@@ -3486,7 +3486,7 @@ wheels = [
 
 [[package]]
 name = "transformers"
-version = "5.27.0"
+version = "5.27.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "huggingface-hub" },
@@ -3500,9 +3500,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/38/72/8777364cce07ee8b3948302f06862a0540a5e95f4215c9528cc517d635ac/transformers-5.27.0.tar.gz", hash = "sha256:e01dad916e1ac27a24b7d2c3559baf41ed43bfa47541d414fb58fabbe14243dc", size = 11146340, upload-time = "2026-12-07T17:05:13.586Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ff/fd/cdf354c9faffe2f2f1b5b3bc083dd489131472918d5c3a9cca695429ef45/transformers-5.27.1.tar.gz", hash = "sha256:856be8089a0902c0f5e4fdeadd1b45ce214d91b1a4ade4fb7ad99d262e4e0c4f", size = 11146646, upload-time = "2026-12-11T15:38:14.535Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/aa/4a/8685d77929f94747517cb0ecbb0262ebbe9e2888c5655353a97126dad7c3/transformers-5.27.0-py3-none-any.whl", hash = "sha256:ce1887eb0c67d2d2a9fb7638c3f979a4b0619845ac9343a88a0c3bf7068d3b84", size = 14023720, upload-time = "2026-12-07T17:05:09.518Z" },
+    { url = "https://files.pythonhosted.org/packages/07/b3/ddfec4c96dec0665e71b5d3df9137959e934888d392fa491532b90e8ba12/transformers-5.27.1-py3-none-any.whl", hash = "sha256:fa82934c056b7cbec8f5db14b2a9ed6ea80ca9e61594f35e434ce208ed5f3ca8", size = 14024846, upload-time = "2026-12-11T15:38:10.458Z" },
 ]
 
 [[package]]
