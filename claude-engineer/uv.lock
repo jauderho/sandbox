@@ -137,7 +137,7 @@ wheels = [
 
 [[package]]
 name = "anthropic"
-version = "2.20.0"
+version = "2.21.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -149,9 +149,9 @@ dependencies = [
     { name = "sniffio" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/30/30/719b9a853c690db065999043646ad7e26bd45d5639ea2f17bb2c70393c54/anthropic-2.20.0.tar.gz", hash = "sha256:ccea8215a31c3bf5d81eb583c68a4017e1508cb605d2462f65a5cc41ea2d0281", size = 2336077, upload-time = "2026-12-10T18:10:40.079Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/94/4d/63250f0ed6aba89f294a62e4a3eca4ee34f62084df32ee28a00b205bebbb/anthropic-2.21.0.tar.gz", hash = "sha256:13c152a918a0e6fb42a0561fa47864634e1a27c5e0a35edcc8de14bba2379f1a", size = 2380705, upload-time = "2026-12-14T20:12:57.645Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d7/e3/65da88f8df1e30b7089f6109f56277b88ab68c58eccfdcd0c784a9fec4b2/anthropic-2.20.0-py3-none-any.whl", hash = "sha256:0aeaf59a2136432f2eb56cb99c4567c0e3fb1f844f6a6809fa4b49ab562f88f9", size = 3068657, upload-time = "2026-12-10T18:10:38.574Z" },
+    { url = "https://files.pythonhosted.org/packages/58/26/ec5a102f16b570b997202f4089c94316a1b72efe0c03761d53c344a95b20/anthropic-2.21.0-py3-none-any.whl", hash = "sha256:dff2d185e8cf2bf31088b2ab5b40db4273ddb4df69b411e48dfd691efd50ca80", size = 3148563, upload-time = "2026-12-14T20:12:56.18Z" },
 ]
 
 [[package]]
@@ -479,7 +479,7 @@ wheels = [
 
 [[package]]
 name = "e2b"
-version = "2.67.1"
+version = "2.68.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
@@ -495,23 +495,22 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "wcmatch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/17/2a/7e18e3a8459c1457a4171b44ea12d1946b9d1f985de8ac223c191e1fbbb6/e2b-2.67.1.tar.gz", hash = "sha256:37b69b2c5c4b60cf3689e8dab0c91757b6430b47ebec13d3d57a4a63573f5946", size = 293463, upload-time = "2026-11-30T17:40:49.332Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5c/c4/1ad5c12ef63c52e8826b7e0bbe0f01957f2d8025ea868ecffd1329be99f4/e2b-2.68.0.tar.gz", hash = "sha256:50b35a1c78722acbb04c3682453a2cad7a4a5aa3f6bb2af2204fb781ddfef1d1", size = 296372, upload-time = "2026-12-14T15:24:59.245Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/eb/7a/946927fab4c661941457d9db1100e92a09b9aeec709b626d52e2a86c2103/e2b-2.67.1-py3-none-any.whl", hash = "sha256:e4cc001708f9ae3d7fab2ae6fd353dd6921442416763d2e0858c5c4e6de3091f", size = 459705, upload-time = "2026-11-30T17:40:47.903Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/f4/39736f8f8ba9b6889ff4067e57cf421ed767b09c894c613aa32370cb2fdb/e2b-2.68.0-py3-none-any.whl", hash = "sha256:2317ea809ebc2a95a18f0a4e2123b3efc1eacf5d74f119916f2476e450e8dc37", size = 463584, upload-time = "2026-12-14T15:24:57.283Z" },
 ]
 
 [[package]]
 name = "e2b-code-interpreter"
-version = "2.11.14"
+version = "2.11.15"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "attrs" },
     { name = "e2b" },
     { name = "httpx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e3/83/e69925b1fd77323076dbc5422ce3d83fc59b13dabd97bb1d64fd6a28ad73/e2b_code_interpreter-2.11.14.tar.gz", hash = "sha256:ce1be4545c7bfcd95cc0da9f09c31771796251470647f4140e3c03c69e30f3be", size = 12545, upload-time = "2026-11-30T17:40:52.403Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ac/03/3e67cd813a0768b315b4b8b2f2de4e0454741a9dafdfdc55d2d14d4ded80/e2b_code_interpreter-2.11.15.tar.gz", hash = "sha256:6fbd1fcedab9242eb51579d4796a068572966b59dc8c48cea3e2c956aa01cfbc", size = 12521, upload-time = "2026-12-14T15:25:01.782Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bf/b7/2336f1f60cbd9ca6678d634427ec2574a760a558fd9a9400784b76701241/e2b_code_interpreter-2.11.14-py3-none-any.whl", hash = "sha256:740a1e80a1b35ba95ee8cad44d084a47a52a4856df86c7811599e0bb1b8c7dc0", size = 17369, upload-time = "2026-11-30T17:40:50.902Z" },
+    { url = "https://files.pythonhosted.org/packages/57/77/83ef3dbb814dd61d53de8997f61dbadf0ca0925436ec625c55da853969a7/e2b_code_interpreter-2.11.15-py3-none-any.whl", hash = "sha256:fcb0c6ab84b9749f832f0c73b610a65c9364fc662fc09385545d424b0f5b5728", size = 17384, upload-time = "2026-12-14T15:25:00.831Z" },
 ]
 
 [[package]]
@@ -2055,14 +2054,14 @@ wheels = [
 
 [[package]]
 name = "wcmatch"
-version = "11.2"
+version = "12.0.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bracex" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bd/07/b7a9162a804bc0f7d03fe84c93e374d3e1c4d828043d5f9b797f7d4e30e0/wcmatch-11.2.tar.gz", hash = "sha256:1605bde546fbde4c063628c7d89eda486909fd4337e51d73a873987fbcb2554c", size = 134939, upload-time = "2026-10-22T00:37:57.622Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/96/3a/fd5e95b2c1c04e3874682f9796d06f7389e2a95ab581177800ca17e785fa/wcmatch-12.0.4.tar.gz", hash = "sha256:23fe77fbfa3fff9e46f0f4a3d1891065270596774bd6131bd2f973fb822242a1", size = 168204, upload-time = "2026-11-20T13:18:10.541Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/34/96/b6cebd4bd75320743a291fed494c79f07c01b58fa9b187d12aeb5110f002/wcmatch-11.2-py3-none-any.whl", hash = "sha256:952bab83c75c233836007a69550a3a8753cf06964c1eb3b84ff11ad5bff1c272", size = 44361, upload-time = "2026-10-22T00:37:56.293Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/60/2645de23088abc90f1201f7339412c281e2b7766a52e7ccf795e0d3ac73c/wcmatch-12.0.4-py3-none-any.whl", hash = "sha256:3e61e404a90a8b6c8bca197fb9ad5f1accbb34ee206b63e0c588a2ab9aa05862", size = 52567, upload-time = "2026-11-20T13:18:09.455Z" },
 ]
 
 [[package]]
