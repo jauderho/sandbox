@@ -6,7 +6,7 @@
 #
 # Alpine is not usable: its wine package is 64-bit only, and HFDedicated.exe is a
 # 32-bit binary. Ubuntu with i386 multiarch gives us wine32.
-FROM ubuntu:27.04@sha256:158da66495647cbf4d8b6d341dcb76e7d85f97baa4e3e86712817d50692d392c
+FROM ubuntu:27.04@sha256:b64697216c22662a1a233b17efe743e2776cc7f2f01dfa708741ecff17e263a1
 
 ARG BUILD_VERSION
 ARG DEBIAN_FRONTEND=noninteractive
