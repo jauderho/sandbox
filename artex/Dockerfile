@@ -19,7 +19,7 @@
 # uv and bun publish linux/amd64 and linux/arm64 only, which caps this image
 # at those two platforms.
 # ---------------------------------------------------------------------------
-FROM ghcr.io/astral-sh/uv:0.13.16@sha256:492bbd8e3e2c99944a4c1d7b27710e89394d969552b744997797029223094c09 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 AS uv
 
 FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS bun
 
@@ -87,7 +87,7 @@ RUN go build -v -tags embedui -trimpath \
 # tag, checked against the expected commit. legba is not upstream's: bbot's
 # legba module needs it and cannot fetch it itself on amd64 (see below).
 # ----------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM ubuntu:27.04@sha256:158da66495647cbf4d8b6d341dcb76e7d85f97baa4e3e86712817d50692d392c AS tools
+FROM --platform=$BUILDPLATFORM ubuntu:27.04@sha256:b64697216c22662a1a233b17efe743e2776cc7f2f01dfa708741ecff17e263a1 AS tools
 
 ARG TARGETARCH
 ARG DEBIAN_FRONTEND=noninteractive
@@ -164,7 +164,7 @@ RUN set -eux; \
 # CPython's GUI parts (tkinter, Tcl/Tk, IDLE, turtle) are dropped: nothing in
 # a headless image can use them.
 # ----------------------------------------------------------------------------
-FROM ubuntu:27.04@sha256:158da66495647cbf4d8b6d341dcb76e7d85f97baa4e3e86712817d50692d392c AS python
+FROM ubuntu:27.04@sha256:b64697216c22662a1a233b17efe743e2776cc7f2f01dfa708741ecff17e263a1 AS python
 
 ARG PYTHON_VERSION
 ARG BBOT_VERSION
@@ -252,7 +252,7 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
 # on bun. Headless browsing needs neither the Widevine DRM module nor UI
 # translations, so those go (Chromium falls back to en-US).
 # ----------------------------------------------------------------------------
-FROM ubuntu:27.04@sha256:158da66495647cbf4d8b6d341dcb76e7d85f97baa4e3e86712817d50692d392c AS playwright
+FROM ubuntu:27.04@sha256:b64697216c22662a1a233b17efe743e2776cc7f2f01dfa708741ecff17e263a1 AS playwright
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG PLAYWRIGHT_MCP_VERSION
@@ -286,7 +286,7 @@ RUN --mount=from=bun,source=/usr/local/bin/bun,target=/usr/local/bin/bun \
 # ----------------------------------------------------------------------------
 # Runtime
 # ----------------------------------------------------------------------------
-FROM ubuntu:27.04@sha256:158da66495647cbf4d8b6d341dcb76e7d85f97baa4e3e86712817d50692d392c
+FROM ubuntu:27.04@sha256:b64697216c22662a1a233b17efe743e2776cc7f2f01dfa708741ecff17e263a1
 
 LABEL org.opencontainers.image.authors="Jauder Ho <jauderho@users.noreply.github.com>"
 LABEL org.opencontainers.image.url="https://github.com/jauderho/dockerfiles"
