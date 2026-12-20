@@ -47,7 +47,8 @@ ENV PATH="/opt/venv/bin:${PATH}"
 
 # smoke test, then drop the bytecode the test run just generated
 RUN shodan --help > /dev/null && \
-	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf
+	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf && \
+	dpkg --purge apt $(dpkg-query -Wf '${Package} ' 'libapt-*') && rm -rf /etc/apt /var/lib/apt /var/cache/apt /var/log/apt
 
 LABEL org.opencontainers.image.authors="Jauder Ho <jauderho@users.noreply.github.com>"
 LABEL org.opencontainers.image.url="https://github.com/jauderho/dockerfiles"

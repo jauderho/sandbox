@@ -41,7 +41,8 @@ COPY --from=build /opt/venv /opt/venv
 ENV PATH="/opt/venv/bin:${PATH}"
 
 RUN badkeys --update-bl && \
-	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf
+	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf && \
+	sed -n "s/^P://p" /lib/apk/db/installed | grep -vxE "apk-tools|libapk" > /etc/apk/world && apk --no-network --purge del -q apk-tools && rm -rf /var/cache/apk
 
 LABEL org.opencontainers.image.authors="Jauder Ho <jauderho@users.noreply.github.com>"
 LABEL org.opencontainers.image.url="https://github.com/jauderho/dockerfiles"

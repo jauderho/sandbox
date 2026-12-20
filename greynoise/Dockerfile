@@ -47,7 +47,8 @@ ENV PATH="/opt/venv/bin:${PATH}"
 
 # smoke test, then drop the bytecode the test run just generated
 RUN greynoise --help > /dev/null && \
-	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf
+	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf && \
+	dpkg --purge apt $(dpkg-query -Wf '${Package} ' 'libapt-*') && rm -rf /etc/apt /var/lib/apt /var/cache/apt /var/log/apt
 
 #	apt-get purge -y python3-dev && \
 
