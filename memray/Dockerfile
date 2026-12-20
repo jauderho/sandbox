@@ -54,7 +54,9 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     setuptools \
     wheel
 
-RUN npm install -g prettier
+RUN npm install -g prettier \
+ && npm cache clean --force \
+ && rm -rf /tmp/node-compile-cache
 
 RUN ln -f -s /usr/bin/ccache /bin/g++ \
     && ln -f -s /usr/bin/ccache /bin/gcc
