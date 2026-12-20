@@ -23,7 +23,9 @@ RUN apt-get update && \
 	apt-get dist-upgrade -y && \
 	DEBIAN_FRONTEND=${DEBIAN_FRONTEND} apt-get install -y --no-install-recommends git python3 && \
 	uv sync --frozen --no-install-project --no-dev --python /usr/bin/python3 && \
-	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf
+	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf && \
+	apt-get install -y --no-install-recommends binutils && \
+	find /opt/venv -type f \( -name '*.so' -o -name '*.so.[0-9]*' \) -exec strip --strip-unneeded {} +
 
 
 # --------------------------------------------------------------------------

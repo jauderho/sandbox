@@ -17,7 +17,9 @@ RUN \
 	apk upgrade -a && \
 	apk --no-cache add python3 uv && \
 	uv sync --frozen --no-install-project --no-dev --python /usr/bin/python3 && \
-	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf
+	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf && \
+	apk add --no-cache binutils && \
+	find /opt/venv -type f \( -name '*.so' -o -name '*.so.[0-9]*' \) -exec strip --strip-unneeded {} +
 
 
 # --------------------------------------------------------------------------
