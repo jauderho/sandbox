@@ -1,4 +1,4 @@
-FROM ghcr.io/jauderho/golang:1.26.4-alpine3.23@sha256:d893e6d165d70d6da631f70850f645edeaf426b60e7394d41dac025d71157390 AS build
+FROM ghcr.io/jauderho/golang:1.27.5-alpine3.25@sha256:33cd73a0eedd5a9eb793fd4ef175a3fd1db80ea995d79d78d9a6051bdb69380f AS build
 
 WORKDIR /go/src/github.com/wagoodman/dive/
 

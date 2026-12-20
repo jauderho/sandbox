@@ -21,13 +21,13 @@
 # ---------------------------------------------------------------------------
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS bun
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS bun
 
 
 # ----------------------------------------------------------------------------
 # Source: one shallow clone of the pinned tag, shared by the web and Go stages.
 # ----------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.4-alpine3.24@sha256:b2a94ea4c24f518d5ed866f61f8960a8daf599fe6608eb05d33d881b13cc38fd AS src
+FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.5-alpine3.25@sha256:33cd73a0eedd5a9eb793fd4ef175a3fd1db80ea995d79d78d9a6051bdb69380f AS src
 
 ARG BUILD_VERSION
 ARG GIT_URL=https://github.com/BaaRai/ARTEX.git
@@ -42,7 +42,7 @@ RUN test -n "${BUILD_VERSION}" \
 # Frontend: Next.js static export, built with bun in place of npm. The export
 # is architecture-independent, so this runs on the build platform only.
 # ----------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS web
+FROM --platform=$BUILDPLATFORM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS web
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
@@ -60,7 +60,7 @@ RUN bun install --ignore-scripts \
 # Go binary with the UI embedded (-tags embedui), same flags as upstream's
 # build.sh. CGO-free, so it cross-compiles to $TARGETARCH without QEMU.
 # ----------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.4-alpine3.24@sha256:b2a94ea4c24f518d5ed866f61f8960a8daf599fe6608eb05d33d881b13cc38fd AS build
+FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.5-alpine3.25@sha256:33cd73a0eedd5a9eb793fd4ef175a3fd1db80ea995d79d78d9a6051bdb69380f AS build
 
 ARG BUILD_VERSION
 ARG TARGETOS
