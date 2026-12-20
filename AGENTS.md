@@ -46,11 +46,10 @@ Each program directory must contain a `README.md` with standard badges and usage
 
 ## 5. Root Repository Updates
 
-When adding a new program, you MUST update the following files in the root directory:
-- **`README.md`**: Add the new program to the "Build Status" table.
-- **`BUILD_STATUS.md`**: Add the new program to the table.
+When adding a new program, you MUST update the following file in the root directory:
+- **`BUILD_STATUS.md`**: Add the new program to the table. `README.md` only links to this file.
 
-**Important**: Entries in both files must be kept in **alphabetical order**.
+**Important**: Entries must be kept in **alphabetical order**.
 
 ## 6. Language-Specific Examples
 
