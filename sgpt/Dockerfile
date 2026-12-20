@@ -29,7 +29,9 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
  && mkdir -p /home/app/.config/shell_gpt \
  && echo "sgpt keeps its settings in .sgptrc here. Pass the key as OPENAI_API_KEY." \
       > /home/app/.config/shell_gpt/readme.txt \
- && chown -R app:app /home/app
+ && chown -R app:app /home/app \
+ && dpkg --purge apt $(dpkg-query -Wf '${Package} ' 'libapt-*') \
+ && rm -rf /etc/apt /var/lib/apt /var/cache/apt /var/log/apt
 
 USER app
 
