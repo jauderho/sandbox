@@ -25,7 +25,9 @@ RUN apt-get update && \
 	DEBIAN_FRONTEND=${DEBIAN_FRONTEND} apt-get install -y --no-install-recommends \
 		git python3 python3-dev build-essential gfortran && \
 	uv sync --frozen --no-install-project --no-dev --python /usr/bin/python3 && \
-	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf
+	find /opt/venv -name '__pycache__' -print0 | xargs -0 -n1 rm -rf && \
+	# debugpy ships .so files for other architectures that strip cannot read
+	find /opt/venv -type f \( -name '*.so' -o -name '*.so.[0-9]*' \) -exec sh -c 'for f; do strip --strip-unneeded "$f" 2>/dev/null || true; done' sh {} +
 
 
 # ----------------------------------------------------------------------------
