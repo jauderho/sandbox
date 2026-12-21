@@ -105,7 +105,7 @@ update_artex() {
 	# Keys copied verbatim from upstream's Dockerfile.
 	local FROM_UPSTREAM=(
 		BBOT_VERSION PLAYWRIGHT_MCP_VERSION PLAYWRIGHT_CLI_VERSION PLAYWRIGHT_VERSION
-		SQLMAP_VERSION SQLMAP_COMMIT
+		SQLMAP_VERSION SQLMAP_COMMIT NUCLEI_TEMPLATES_VERSION NUCLEI_TEMPLATES_COMMIT
 		NUCLEI_VERSION NUCLEI_SHA256_AMD64 NUCLEI_SHA256_ARM64
 		HTTPX_VERSION HTTPX_SHA256_AMD64 HTTPX_SHA256_ARM64
 		SUBFINDER_VERSION SUBFINDER_SHA256_AMD64 SUBFINDER_SHA256_ARM64
@@ -115,7 +115,7 @@ update_artex() {
 	)
 	# Upstream pins we deliberately do not carry (we use apt's nodejs; the
 	# version is passed as BUILD_VERSION).
-	local IGNORED_UPSTREAM=(ARTEX_VERSION NODE_VERSION NODE_SHA256_AMD64 NODE_SHA256_ARM64)
+	local IGNORED_UPSTREAM=(ARTEX_VERSION ARTEX_REVISION NODE_VERSION NODE_SHA256_AMD64 NODE_SHA256_ARM64)
 
 	setnew BUILD_VERSION "$TAG"
 	for k in "${FROM_UPSTREAM[@]}"; do
@@ -133,11 +133,28 @@ update_artex() {
 	setnew PUPPETEER_CORE_VERSION "$(raw "$UPSTREAM" "$TAG" skills/api-recon/scripts/package-lock.json \
 		| jq -r '.packages["node_modules/puppeteer-core"].version // empty')"
 
+	# bbot's orjson replacement, from upstream's meteorjson lock.
+	raw "$UPSTREAM" "$TAG" requirements-bbot-meteorjson.lock > "$TMP/meteor.lock" \
+		|| { echo "ERROR: could not fetch requirements-bbot-meteorjson.lock at ${TAG}" >&2; exit 1; }
+	setnew METEORJSON_VERSION "$(sed -nE 's/^meteorjson==([^ ]+).*/\1/p' "$TMP/meteor.lock")"
+	setnew METEORJSON_ORJSON_VERSION "$(sed -nE 's/^meteorjson-orjson==([^ ]+).*/\1/p' "$TMP/meteor.lock")"
+
+	# Upstream's runtime pip packages (name==version lines in its Dockerfile).
+	# Never older than ours: some upstream pins have no CPython 3.14 wheels.
+	local PIP_KEYS=() pk pv cur
+	while IFS=$'\t' read -r pk pv; do
+		pk="$(echo "$pk" | tr 'a-z-' 'A-Z_')_VERSION"
+		cur="$(current "$pk")"
+		[[ -n "$cur" && "$(printf '%s\n%s\n' "$pv" "$cur" | sort -V | tail -1)" == "$cur" ]] && pv="$cur"
+		setnew "$pk" "$pv"; PIP_KEYS+=("$pk")
+	done < <(sed -nE 's/^[[:space:]]+([A-Za-z0-9_.-]+)==([^ \\]+).*/\1\t\2/p' "$TMP/Dockerfile")
+	[[ ${#PIP_KEYS[@]} -gt 0 ]] || { echo "ERROR: found no pip pins in upstream's Dockerfile" >&2; exit 1; }
+
 	# bbot's module pins: legba is shipped by us at bbot's version; nuclei must
 	# equal upstream's, or the image build's equality check fails.
 	bbot_pin() {
 		raw "$BBOT_REPO" "v$(getnew BBOT_VERSION)" "bbot/modules/$1.py" \
-			| sed -nE 's/.*version: str = Field\("([^"]+)".*/\1/p' | head -1
+			| sed -nE 's/.*version: [A-Za-z]+ = Field\("([^"]+)".*/\1/p' | head -1
 	}
 	setnew LEGBA_VERSION "$(bbot_pin legba)"
 	bbot_nuclei=$(bbot_pin nuclei)
@@ -188,7 +205,8 @@ update_artex() {
 
 	# Validate everything before touching the file, so a failure never leaves a
 	# half-updated workflow behind.
-	local KEYS=(BUILD_VERSION "${FROM_UPSTREAM[@]}" LEGBA_VERSION LEGBA_SHA256_AMD64 LEGBA_SHA256_ARM64 PUPPETEER_CORE_VERSION)
+	local KEYS=(BUILD_VERSION "${FROM_UPSTREAM[@]}" LEGBA_VERSION LEGBA_SHA256_AMD64 LEGBA_SHA256_ARM64 PUPPETEER_CORE_VERSION
+		METEORJSON_VERSION METEORJSON_ORJSON_VERSION "${PIP_KEYS[@]}")
 	local changes=()
 	for k in "${KEYS[@]}"; do
 		new="$(getnew "$k")"
@@ -218,9 +236,9 @@ update_artex() {
 	# Reminders
 	mcp_core=$(fetch "https://registry.npmjs.org/@playwright/mcp/$(getnew PLAYWRIGHT_MCP_VERSION)" \
 		| jq -r '.dependencies["playwright-core"] // empty') || true
-	if [[ -n "$mcp_core" && "$mcp_core" == "$(getnew PLAYWRIGHT_VERSION)" ]]; then
-		echo "NOTE: @playwright/mcp $(getnew PLAYWRIGHT_MCP_VERSION) now pins playwright-core ${mcp_core} itself;" \
-			"the override in artex/Dockerfile can be dropped."
+	if [[ -n "$mcp_core" && "$mcp_core" != "$(getnew PLAYWRIGHT_VERSION)" ]]; then
+		echo "NOTE: @playwright/mcp pins playwright-core ${mcp_core}, not $(getnew PLAYWRIGHT_VERSION);" \
+			"the image build fails unless both want the same Chromium revision."
 	fi
 	if [[ ${#changes[@]} -gt 0 ]]; then
 		echo "NOTE: run the differential suite (artex/tests) against upstream's ${TAG} image."

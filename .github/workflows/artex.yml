@@ -18,20 +18,35 @@ env:
   # here is passed to the build as a build-arg (see "Collect build args").
   #
   # ARTEX release (git tag)
-  BUILD_VERSION: "v0.7.1"
+  BUILD_VERSION: "v0.7.2"
   #
   # Ours, not upstream's: uv's CPython (3.15 blocked: zstandard has no cp315 wheels)
   PYTHON_VERSION: "3.14"
   #
   # From upstream's Dockerfile
-  BBOT_VERSION: "3.0.2"
-  PLAYWRIGHT_MCP_VERSION: "0.0.83"
-  PLAYWRIGHT_CLI_VERSION: "0.1.22"
-  # Also overrides MCP/CLI's playwright-core prerelease pin, so one Chromium
-  # revision serves MCP, CLI and the test runner.
-  PLAYWRIGHT_VERSION: "1.64.1"
+  BBOT_VERSION: "3.1.0"
+  # bbot's orjson is replaced by Trail of Bits' meteorjson fork (orjson <= 3.13.0
+  # CVEs); from upstream's requirements-bbot-meteorjson.lock.
+  METEORJSON_VERSION: "3.13.0"
+  METEORJSON_ORJSON_VERSION: "0.1.0"
+  # Upstream's runtime pip packages, for the image's python3. lxml and pyyaml are
+  # the first releases with CPython 3.14 wheels (upstream pins 5.3.0 and 6.0.2 for 3.12).
+  REQUESTS_VERSION: "2.32.3"
+  BEAUTIFULSOUP4_VERSION: "4.12.3"
+  LXML_VERSION: "6.0.1"
+  URLLIB3_VERSION: "2.2.3"
+  PYYAML_VERSION: "6.0.3"
+  JINJA2_VERSION: "3.1.4"
+  COLORAMA_VERSION: "0.4.6"
+  TQDM_VERSION: "4.67.1"
+  PLAYWRIGHT_MCP_VERSION: "0.0.86"
+  PLAYWRIGHT_CLI_VERSION: "0.1.25"
+  # MCP/CLI's playwright-core must want the same Chromium revision (build check).
+  PLAYWRIGHT_VERSION: "1.65.1"
   SQLMAP_VERSION: "1.9.9"
   SQLMAP_COMMIT: "cceda39208b5aad478de2c3f731df4239d9881f6"
+  NUCLEI_TEMPLATES_VERSION: "v10.5.1"
+  NUCLEI_TEMPLATES_COMMIT: "79fb682760ab3d5b0e22afbb44709353cbebf023"
   # Release binaries: version plus the SHA-256 of each arch's asset
   NUCLEI_VERSION: "v3.11.1"
   NUCLEI_SHA256_AMD64: "ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6"
@@ -58,7 +73,7 @@ env:
   LEGBA_SHA256_AMD64: "7a01c975e5329e8f819ca552b9b734102ffbd30f1b6f7739b1cf1108a22eb096"
   LEGBA_SHA256_ARM64: "dd50d37f1d6d7c4e64460816b46d5790223c6a4583fa2230da7bd506f272d9e0"
   # skills/api-recon/scripts/package-lock.json
-  PUPPETEER_CORE_VERSION: "23.11.1"
+  PUPPETEER_CORE_VERSION: "26.0.0"
   #
   REPOSITORY: ${{ github.repository_owner }}/${{ github.workflow }}
 
