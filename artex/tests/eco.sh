@@ -41,7 +41,7 @@ cd "$W" || exit 1
 # ---- Playwright test runner (playwright-cli skill, test-generation reference) -----
 rm -rf "$W/pt"; mkdir -p "$W/pt/tests"; cd "$W/pt" || exit 1
 printf '{"name":"pt","private":true}\n' >package.json
-r eco.pwtest.install "$(T=300 st pt-install npm install -D @playwright/test@1.64.1)"
+r eco.pwtest.install "$(T=300 st pt-install npm install -D "@playwright/test@$(playwright --version | first_ver)")"
 cat >tests/seed.spec.js <<EOF
 const { test, expect } = require('@playwright/test');
 test('title', async ({ page }) => {

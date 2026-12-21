@@ -1,11 +1,11 @@
 # artex: notes for agents
 
-This directory rebuilds [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)'s image as `ghcr.io/jauderho/artex`. The goal is that it **behaves like upstream's image, minus upstream's failures**, at about 2 GB where upstream is about 5.5 GB. Any lost behaviour is a regression, unless `tests/expected.tsv` lists it as a deliberate delta.
+This directory rebuilds [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)'s image as `ghcr.io/jauderho/artex`. The goal is that it **behaves like upstream's image, minus upstream's failures**, at about 2.7–3 GB where upstream is about 5.3–5.5 GB. Any lost behaviour is a regression, unless `tests/expected.tsv` lists it as a deliberate delta.
 
 ## Rules
 
 - The image name has no `-sandbox` suffix.
-- Every stage is pinned by digest. The base is `ubuntu:26.10`, and Go stages use `ghcr.io/jauderho/golang`.
+- Every stage is pinned by digest. The base is `ubuntu:27.04`, and Go stages use `ghcr.io/jauderho/golang`.
 - Python is uv's CPython 3.14. 3.15 is blocked because `zstandard` has no cp315 wheels.
 - Use bun only, with no npm at build time or in the image. Ubuntu's `nodejs` is there only to run Playwright and retire.js.
 - Platforms are linux/amd64 and linux/arm64, which is all uv and bun publish.
@@ -24,12 +24,14 @@ The Dockerfile comments give the details. Re-run the suite before undoing any of
   - The build keeps only the core-deps marker in those dirs and fails if anything else is left.
   - bbot reuses the image's nuclei, legba and retire.js, and Playwright's Chromium. Its own copies are broken on Ubuntu or amd64.
   - The build asserts that bbot's version pins match ours.
+  - bbot 3.1.0 is installed with upstream's `meteorjson` pins; `orjson` is removed so the `meteorjson` shim provides it.
+  - bbot 3.1.0 no longer installs massdns (upstream neither).
 - **Playwright.**
-  - A bun `overrides` block pins MCP/CLI's prerelease playwright-core to `PLAYWRIGHT_VERSION`, giving one Chromium where upstream ships two.
-  - Drop the override once MCP and CLI pin that version themselves.
+  - MCP and CLI may bundle a prerelease playwright-core. There is no override (one broke playwright-cli 0.1.25); instead the build fails unless every playwright-core in the image wants the same Chromium revision as `PLAYWRIGHT_VERSION`, so there is one Chromium.
   - The headless shell isn't installed (`--no-shell`), because MCP runs full Chromium headless.
   - `@playwright/test` and `puppeteer-core` (version taken from api-recon's lockfile) are prebuilt and found through `NODE_PATH`.
   - `/usr/bin/chromium` links to that one Chromium.
+- **Upstream parity (v0.7.2).** nuclei-templates are baked in at a pinned tag and commit (public download off), wordlists sit in `/opt/wordlists`, upstream's pip packages are installed at its pins (lxml and pyyaml bumped to the first releases with CPython 3.14 wheels), and the `artex-exec` user (uid 10001) exists. The apt list mirrors upstream's network and cracking tools.
 - **No npm/npx.** A `npx`→`bunx` symlink fails, because bun picks its mode from argv0.
 - **Hardening.** There are no setuid binaries. tkinter, Tcl/Tk and IDLE are gone, and so is `fonts-unifont`.
 - **Self-checks.** The runtime stage runs every tool, so a broken image fails CI instead of shipping.
@@ -43,7 +45,7 @@ The Dockerfile comments give the details. Re-run the suite before undoing any of
 - CI runs when `artex/Dockerfile`, `artex/bbot-deps.py` or the workflow change, and weekly. Docs-only changes don't trigger it.
 - To update: `PAT=<user>:<token> scripts/updateDockerDeps.sh [--dryrun]`.
   - `ARTEX_TAG=vX` pins a release.
-  - It syncs upstream's pins plus the derived legba and puppeteer pins, and validates them all before editing.
+  - It syncs upstream's pins plus the derived legba, puppeteer, meteorjson, nuclei-templates and pip pins (never older than ours), and validates them all before editing.
   - It commits as Gromit Bot and pushes once at the end.
   - It does not manage `PYTHON_VERSION` or the base-image digests.
   - Keep the script bash 3.2 safe: no `declare -A`, no `${x^^}`.
@@ -79,7 +81,7 @@ python3 -I artex/tests/compare.py artex/tests/results/{upstream,aligned}.tsv art
   - The bbot URL count races with gowitness, so only page URLs are checked.
   - Upstream's retirejs errors out, so the check counts FINDINGs.
   - Robots needs `web.spider_distance=1`.
-- Baseline at v0.7.0, with 0 unexpected:
+- Baseline at v0.7.2, with 0 unexpected:
   - arm64: 99 match / 21 delta / 6 fixed.
   - amd64: 93 match / 21 delta / 12 fixed.
 
@@ -91,7 +93,7 @@ python3 -I artex/tests/compare.py artex/tests/results/{upstream,aligned}.tsv art
    - runtime npm/npx use;
    - changes to how MCP is launched;
    - changes to bbot-recon modules, which `BBOT_MODULES` mirrors.
-3. Check whether the Playwright override can go.
+3. Check that MCP, CLI and `PLAYWRIGHT_VERSION` still share one Chromium revision (the build fails otherwise).
 4. Check that `PUPPETEER_CORE_VERSION` still matches api-recon's lockfile.
 5. Build both images on both arches, run the suite and triage.
 6. Clean up the images, volumes and build cache in OrbStack.

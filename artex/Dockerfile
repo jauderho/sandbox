@@ -114,6 +114,8 @@ ARG LEGBA_SHA256_AMD64
 ARG LEGBA_SHA256_ARM64
 ARG SQLMAP_VERSION
 ARG SQLMAP_COMMIT
+ARG NUCLEI_TEMPLATES_VERSION
+ARG NUCLEI_TEMPLATES_COMMIT
 
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends ca-certificates curl git unzip \
@@ -153,7 +155,13 @@ RUN set -eux; \
 	git clone --quiet --depth 1 --branch "$SQLMAP_VERSION" https://github.com/sqlmapproject/sqlmap /opt/sqlmap; \
 	commit="$(git -C /opt/sqlmap rev-parse HEAD)"; \
 	[ "$commit" = "$SQLMAP_COMMIT" ] || { echo "sqlmap commit mismatch: want $SQLMAP_COMMIT got $commit" >&2; exit 1; }; \
-	rm -rf /opt/sqlmap/.git
+	rm -rf /opt/sqlmap/.git; \
+	test -n "$NUCLEI_TEMPLATES_VERSION"; \
+	git clone --quiet --depth 1 --branch "$NUCLEI_TEMPLATES_VERSION" https://github.com/projectdiscovery/nuclei-templates /opt/nuclei-templates; \
+	commit="$(git -C /opt/nuclei-templates rev-parse HEAD)"; \
+	[ "$commit" = "$NUCLEI_TEMPLATES_COMMIT" ] || { echo "nuclei-templates commit mismatch: want $NUCLEI_TEMPLATES_COMMIT got $commit" >&2; exit 1; }; \
+	rm -rf /opt/nuclei-templates/.git; \
+	test "$(find /opt/nuclei-templates -name '*.yaml' | wc -l)" -gt 10000
 
 
 # ----------------------------------------------------------------------------
@@ -170,6 +178,16 @@ ARG PYTHON_VERSION
 ARG BBOT_VERSION
 ARG NUCLEI_VERSION
 ARG LEGBA_VERSION
+ARG METEORJSON_VERSION
+ARG METEORJSON_ORJSON_VERSION
+ARG REQUESTS_VERSION
+ARG BEAUTIFULSOUP4_VERSION
+ARG LXML_VERSION
+ARG URLLIB3_VERSION
+ARG PYYAML_VERSION
+ARG JINJA2_VERSION
+ARG COLORAMA_VERSION
+ARG TQDM_VERSION
 ARG DEBIAN_FRONTEND=noninteractive
 
 # The modules ARTEX's skills/bbot-recon/SKILL.md runs (modes P and A, the
@@ -200,7 +218,7 @@ COPY bbot-deps.py /usr/local/lib/bbot-deps.py
 # Playwright's Chromium instead, linked in the runtime stage.
 #
 # build-essential/zlib1g-dev/git: wheels missing for some python/arch pairs
-# (yara-python), and bbot compiles massdns, masscan and medusa from git.
+# (yara-python), and bbot compiles masscan and medusa from git.
 # None of it leaves this stage.
 RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
 	--mount=from=bun,source=/usr/local/bin/bun,target=/usr/local/bin/bun \
@@ -215,8 +233,11 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
 		"$py_home"/lib/python3*/turtle.py "$py_home"/lib/python3*/lib-dynload/_tkinter* \
 		"$py_home"/lib/libtcl* "$py_home"/lib/libtk* "$py_home"/lib/tcl* "$py_home"/lib/tk* "$py_home"/bin/idle*; \
 	! /opt/python/python3 -c 'import tkinter' 2>/dev/null; \
+	uv pip install --python /opt/python/python3 --break-system-packages \
+		"requests==${REQUESTS_VERSION}" "beautifulsoup4==${BEAUTIFULSOUP4_VERSION}" "lxml==${LXML_VERSION}" "urllib3==${URLLIB3_VERSION}" "pyyaml==${PYYAML_VERSION}" "jinja2==${JINJA2_VERSION}" "colorama==${COLORAMA_VERSION}" "tqdm==${TQDM_VERSION}"; \
 	uv venv --seed --python "${PYTHON_VERSION}" /opt/bbot; \
-	uv pip install --python /opt/bbot/bin/python "bbot==${BBOT_VERSION}"; \
+	uv pip install --python /opt/bbot/bin/python "bbot==${BBOT_VERSION}" \
+		"meteorjson==${METEORJSON_VERSION}" "meteorjson-orjson==${METEORJSON_ORJSON_VERSION}"; \
 	bbot_pkg="$(/opt/bbot/bin/python -c 'import bbot, os; print(os.path.dirname(bbot.__file__))')"; \
 	sed -i 's|^home: ~/.bbot$|home: /opt/bbot-home|' "$bbot_pkg/defaults.yml"; \
 	grep -qx 'home: /opt/bbot-home' "$bbot_pkg/defaults.yml"; \
@@ -231,18 +252,19 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
 	cd /opt/bbot-home; \
 	core="$(/opt/bbot/bin/python -c 'import mmh3, orjson; from bbot.core.helpers.depsinstaller.installer import DepsInstaller as D; print(mmh3.hash(orjson.dumps(D.CORE_DEPS, option=orjson.OPT_SORT_KEYS)))')"; \
 	test -f "cache/$core"; \
-	rm -rf temp scans logs tools/sudo_askpass.py cache/depsinstaller/playbook_* cache/depsinstaller/minimal_git.config cache/depsinstaller/setup_status.json /root/.bun; \
+	rm -rf temp scans logs tools/sudo_askpass.py cache/depsinstaller/playbook_* cache/depsinstaller/minimal_git.config cache/depsinstaller/setup_status.json cache/depsinstaller/install.lock cache/depsinstaller/ansible_artifacts /root/.bun; \
 	find cache -mindepth 1 -maxdepth 1 ! -name depsinstaller ! -name "$core" -exec rm -rf {} +; \
-	find cache cache/depsinstaller cache/depsinstaller/command_status lib tools -maxdepth 1 -type f -empty -name '.*' -delete
+	find cache cache/depsinstaller cache/depsinstaller/command_status lib tools -maxdepth 1 -type f -empty -name '.*' -delete; \
+	uv pip uninstall --python /opt/bbot/bin/python orjson; \
+	/opt/bbot/bin/python -c 'import orjson, meteorjson; assert orjson is meteorjson, orjson.__file__'
 
 
 # ----------------------------------------------------------------------------
 # Playwright MCP + CLI, installed with bun, plus the one browser they drive.
-# MCP and CLI pin a playwright-core prerelease while upstream also ships
-# playwright@PLAYWRIGHT_VERSION, which wants a different Chromium revision, so
-# upstream carries two. An override pins everything to PLAYWRIGHT_VERSION
-# (checked below: exactly one playwright-core), so one Chromium revision serves
-# MCP, CLI and the test runner. Drop the override once MCP/CLI pin it too.
+# MCP and CLI pin a playwright-core prerelease, and the test runner is
+# playwright@PLAYWRIGHT_VERSION. Each keeps its own playwright-core (CLI uses
+# APIs only its prerelease has), and the build checks that every copy wants the
+# same Chromium revision, so one Chromium serves all of them.
 # @playwright/test and puppeteer-core (api-recon's harvester, version from its
 # package-lock.json) are prebuilt here and found through NODE_PATH, so agents
 # need no registry access for them. ARTEX runs MCP with --headless --browser chromium,
@@ -269,12 +291,11 @@ RUN --mount=from=bun,source=/usr/local/bin/bun,target=/usr/local/bin/bun \
 	test -n "${PLAYWRIGHT_MCP_VERSION}" -a -n "${PLAYWRIGHT_CLI_VERSION}" -a -n "${PLAYWRIGHT_VERSION}" -a -n "${PUPPETEER_CORE_VERSION}"; \
 	apt-get update; \
 	apt-get install -y --no-install-recommends ca-certificates nodejs; \
-	printf '{"overrides":{"playwright":"%s","playwright-core":"%s"}}\n' "${PLAYWRIGHT_VERSION}" "${PLAYWRIGHT_VERSION}" > package.json; \
 	bun add --exact "@playwright/mcp@${PLAYWRIGHT_MCP_VERSION}" "@playwright/cli@${PLAYWRIGHT_CLI_VERSION}" \
 		"playwright@${PLAYWRIGHT_VERSION}" "@playwright/test@${PLAYWRIGHT_VERSION}" "puppeteer-core@${PUPPETEER_CORE_VERSION}"; \
-	cores="$(find node_modules -path '*/playwright-core/package.json' | wc -l)"; \
-	[ "$cores" -eq 1 ] || { echo "expected one playwright-core, found $cores" >&2; exit 1; }; \
-	[ "$(node -p "require('playwright-core/package.json').version")" = "${PLAYWRIGHT_VERSION}" ]; \
+	[ "$(node -p "require('playwright/package.json').version")" = "${PLAYWRIGHT_VERSION}" ]; \
+	revs="$(find node_modules -path '*/playwright-core/browsers.json' -exec node -p "require('./' + process.argv[1]).browsers.find(b => b.name === 'chromium').revision" {} \; | sort -u)"; \
+	[ "$(echo "$revs" | wc -l)" -eq 1 ] || { echo "playwright-core copies want different Chromium revisions: $revs" >&2; exit 1; }; \
 	node node_modules/playwright-core/cli.js install --no-shell chromium; \
 	chrome_dir="$(dirname "$(find "${PLAYWRIGHT_BROWSERS_PATH}" -path '*/chromium-*' -type f -name chrome)")"; \
 	test -f "$chrome_dir/locales/en-US.pak"; \
@@ -314,9 +335,16 @@ ARG DEBIAN_FRONTEND=noninteractive
 #     installers use, and those never run at runtime (--no-deps).
 # bbot also leaves an empty .<random> probe file in each dir per run; the
 # build removes its own.
+# Templates and wordlists are baked in, so nuclei and ffuf need no download at
+# runtime (which would fail under an egress allowlist); nuclei must not replace
+# the pinned templates with the latest release.
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright \
 	NODE_PATH=/opt/playwright/node_modules \
-	PATH="/opt/playwright/node_modules/.bin:${PATH}"
+	PATH="/opt/playwright/node_modules/.bin:${PATH}" \
+	NUCLEI_TEMPLATES_DIR=/opt/nuclei-templates \
+	DISABLE_NUCLEI_TEMPLATES_PUBLIC_DOWNLOAD=true \
+	WORDLISTS_DIR=/opt/wordlists \
+	FFUF_WORDLISTS_DIR=/opt/wordlists
 
 COPY --from=python /opt/python /opt/python
 COPY --from=python /opt/bbot /opt/bbot
@@ -325,9 +353,13 @@ COPY --from=playwright /opt/playwright /opt/playwright
 COPY --from=playwright /opt/ms-playwright /opt/ms-playwright
 COPY --from=tools /out/ /usr/local/bin/
 COPY --from=tools /opt/sqlmap /opt/sqlmap
+COPY --from=tools /opt/nuclei-templates /opt/nuclei-templates
+COPY --from=src /src/wordlists/ /opt/wordlists/
 
 # One apt layer:
-#   agent shell tools and recon staples (upstream's list);
+#   agent shell tools, recon staples and network/credential tools (upstream's
+#     list; Ubuntu's python3-* packages serve /usr/bin/python3 and their
+#     impacket-* scripts, as upstream's do for Debian's python);
 #   nodejs: runs Playwright and retire.js;
 #   7zip, bzip2: bbot's unarchive module (tar -j / 7z x);
 #   libpcap0.8t64: masscan dlopen()s libpcap.so.0.8 (its libibverbs1 needs
@@ -344,6 +376,9 @@ RUN set -eux; \
 	apt-get install -y --no-install-recommends \
 		ca-certificates ripgrep curl wget vim git jq unzip xz-utils \
 		dnsutils iputils-ping netcat-openbsd inetutils-telnet whois nmap \
+		arp-scan arping fping iproute2 netdiscover net-tools nfs-common \
+		python3-impacket python3-paramiko python3-scapy rpcbind sqlite3 xxd \
+		hashcat hydra john ncrack openssh-client ssh-audit sshpass \
 		nodejs 7zip bzip2 libpcap0.8t64 systemd-standalone-sysusers libssl4 libzstd1 zlib1g; \
 	playwright install-deps chromium; \
 	apt-get purge -y fonts-unifont; \
@@ -367,14 +402,19 @@ RUN set -eux; \
 	playwright-mcp --help >/dev/null; playwright-cli --help >/dev/null; \
 	nuclei -version >/dev/null 2>&1; httpx -version; subfinder -version; katana -version; \
 	ffuf -V >/dev/null; dalfox --version >/dev/null; sqlmap --version >/dev/null; legba --version; \
+	test "$(nuclei -tl -silent -duc | wc -l)" -gt 10000; \
+	for w in common api subdomains params; do test -s "/opt/wordlists/$w.txt"; done; \
+	for t in hydra john ncrack hashcat ssh-audit sshpass fping arp-scan netdiscover sqlite3 xxd impacket-secretsdump; do command -v "$t" >/dev/null || { echo "$t missing" >&2; exit 1; }; done; \
+	/usr/bin/python3 -c 'import impacket, paramiko, scapy'; \
+	python3 -c 'import requests, bs4, lxml.etree, urllib3, yaml, jinja2, colorama, tqdm; assert yaml.__with_libyaml__'; \
 	ldconfig -p | grep -q 'libpcap.so.0.8 '; \
 	runs() { rc=0; "$@" >/dev/null 2>&1 || rc=$?; [ "$rc" -ne 126 ] && [ "$rc" -ne 127 ]; }; \
-	for t in massdns masscan medusa gowitness fingerprintx; do runs "tools/$t" --help || { echo "$t does not run" >&2; exit 1; }; done; \
+	for t in masscan medusa gowitness fingerprintx; do runs "tools/$t" --help || { echo "$t does not run" >&2; exit 1; }; done; \
 	node tools/retirejs/node_modules/.bin/retire --version; \
 	bbot --version; \
 	core="$(/opt/bbot/bin/python -c 'import mmh3, orjson; from bbot.core.helpers.depsinstaller.installer import DepsInstaller as D; print(mmh3.hash(orjson.dumps(D.CORE_DEPS, option=orjson.OPT_SORT_KEYS)))')"; \
 	test -f "cache/$core"; \
-	rm -rf logs/* temp/* scans/* tools/sudo_askpass.py; \
+	rm -rf logs/* temp/* scans/* tools/sudo_askpass.py cache/depsinstaller/install.lock cache/depsinstaller/ansible_artifacts; \
 	find cache cache/depsinstaller cache/depsinstaller/command_status lib tools -maxdepth 1 -type f -empty -name '.*' -delete; \
 	find cache -mindepth 1 -maxdepth 1 ! -name depsinstaller ! -name "$core" -exec rm -rf {} +; \
 	leftover="$(find cache lib temp scans logs tools/nuclei-state -mindepth 1 ! -path cache/depsinstaller ! -path cache/depsinstaller/command_status ! -path "cache/$core")"; \
@@ -391,7 +431,12 @@ COPY --from=src /src/skills/ /app/skills/
 # ARTEX runs as root by design: it drops every agent process to a separate
 # executor uid itself, which needs root. In exchange: no setuid/setgid
 # programs, so an agent process cannot regain root through one.
-RUN mkdir -p -m 0700 /app/keys \
+# The executor uid (10001) gets a passwd entry, with its HOME in the data volume.
+RUN groupadd --gid 10001 artex-exec \
+	&& useradd --uid 10001 --gid 10001 --no-create-home --home-dir /app/data/exec-home \
+		--shell /usr/sbin/nologin artex-exec \
+	&& mkdir -p -m 0700 /app/keys \
+	&& chmod 0711 /app /root \
 	&& find / -xdev -perm /6000 -type f -exec chmod a-s {} +
 
 # data/: traffic index, task files, transcripts. keys/: jwt.key, secret.key.
