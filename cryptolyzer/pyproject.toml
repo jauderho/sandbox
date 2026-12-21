@@ -14,7 +14,10 @@ maintainers = [
 ]
 
 dependencies = [
-  "cryptolyzer"
+  "cryptolyzer",
+  # oscrypto 1.3.0 (the last release) cannot parse a libcrypto version with a two
+  # digit patch level, such as Alpine's OpenSSL 3.5.10. The fix is on master only.
+  "oscrypto @ git+https://github.com/wbond/oscrypto.git@76bfdcb7285d856c44f8d0fbafe0ecca1c6d2f8b"
 ]
 
 keywords = ["cryptography", "TLS", "SSL", "SSH", "DNSSEC", "security"]
