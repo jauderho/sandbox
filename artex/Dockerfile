@@ -27,7 +27,7 @@ FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a904
 # ----------------------------------------------------------------------------
 # Source: one shallow clone of the pinned tag, shared by the web and Go stages.
 # ----------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.5-alpine3.25@sha256:33cd73a0eedd5a9eb793fd4ef175a3fd1db80ea995d79d78d9a6051bdb69380f AS src
+FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.5-alpine3.25@sha256:7ccd863c468017a2a05bcca9959fa087befc0fbd8daba38ffbde8bbc07b5dde0 AS src
 
 ARG BUILD_VERSION
 ARG GIT_URL=https://github.com/BaaRai/ARTEX.git
@@ -60,7 +60,7 @@ RUN bun install --ignore-scripts \
 # Go binary with the UI embedded (-tags embedui), same flags as upstream's
 # build.sh. CGO-free, so it cross-compiles to $TARGETARCH without QEMU.
 # ----------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.5-alpine3.25@sha256:33cd73a0eedd5a9eb793fd4ef175a3fd1db80ea995d79d78d9a6051bdb69380f AS build
+FROM --platform=$BUILDPLATFORM ghcr.io/jauderho/golang:1.27.5-alpine3.25@sha256:7ccd863c468017a2a05bcca9959fa087befc0fbd8daba38ffbde8bbc07b5dde0 AS build
 
 ARG BUILD_VERSION
 ARG TARGETOS
