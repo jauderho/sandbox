@@ -12,18 +12,16 @@ constraints = [{ name = "certifi", specifier = ">=2026.10.23" }]
 
 [[package]]
 name = "aioquic"
-version = "1.10.0"
+version = "1.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
     { name = "cryptography" },
     { name = "pylsqpack" },
-    { name = "pyopenssl" },
-    { name = "service-identity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/aa/c3/fdc6b94a9f27189134a9f56048a432c33f17a3bf134b591a0dfb023d66c6/aioquic-1.10.0.tar.gz", hash = "sha256:3a97a3e71662b101adb21f1c84ac7a26c007ebfd21e173e1ee4390c2509c570b", size = 317757, upload-time = "2026-12-19T14:30:21.101Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1a/b3/6a1becff7a70360fb867162e94576806de3efc66059f72f7c963853e56c1/aioquic-1.11.0.tar.gz", hash = "sha256:4a7259bbd6e951a4ee95c43fcbacba152139891b2853054cfd67d344ca31fafb", size = 323641, upload-time = "2026-12-31T07:03:14.342Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/21/02/d108f6c8c86a58254da09ab1983a5ed764de40cea2ba48a2c67408a00d91/aioquic-1.10.0-py3-none-any.whl", hash = "sha256:ac87b152ca88cc6570b626e7cd95457c0955cb446373882c5b0f49e0255d6202", size = 136787, upload-time = "2026-12-19T14:30:19.362Z" },
+    { url = "https://files.pythonhosted.org/packages/96/c8/bf1591fc536aebdbe319fd8494d948c4c30fa444b889e54ba6475ea62ded/aioquic-1.11.0-py3-none-any.whl", hash = "sha256:0baef3cb517301879d01898764be73889b3fe8e60f12aba2491b920dccacd241", size = 138776, upload-time = "2026-12-31T07:03:12.533Z" },
 ]
 
 [[package]]
@@ -37,15 +35,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz", hash = "sha256:2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87", size = 319901, upload-time = "2026-12-29T22:16:42.035Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl", hash = "sha256:211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765", size = 134670, upload-time = "2026-12-29T22:16:40.7Z" },
-]
-
-[[package]]
-name = "attrs"
-version = "26.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz", hash = "sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32", size = 952055, upload-time = "2026-03-19T14:22:25.026Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl", hash = "sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309", size = 67548, upload-time = "2026-03-19T14:22:23.645Z" },
 ]
 
 [[package]]
@@ -378,31 +367,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/0b/50/33fcdeec085a1338a3e1b330e3960c3bbaed3252e0564394a2ac79d84936/pylsqpack-1.2.1-cp315-cp315t-win32.whl", hash = "sha256:f9be67a26d2bde45ce7be08c63b9d861bf8d8ae0c0aeb0ad57bbce8a2ec1ec94", size = 166431, upload-time = "2026-12-22T07:24:43.325Z" },
     { url = "https://files.pythonhosted.org/packages/0c/e2/89b067b464282b782c49833382e7e42222245a1d86c3f02356944be70449/pylsqpack-1.2.1-cp315-cp315t-win_amd64.whl", hash = "sha256:4341f8ab3c65f40de92082494640e74f76f67db49b17ba2b3e882b5a1b668ffc", size = 169922, upload-time = "2026-12-22T07:24:44.59Z" },
     { url = "https://files.pythonhosted.org/packages/49/4b/1bd416491fe1703f67ba77674a611bfdb09e334dd4e93765fef28bcb042a/pylsqpack-1.2.1-cp315-cp315t-win_arm64.whl", hash = "sha256:32b19e7d6c231f9ef567957e272da6b3c7d6a35a2495238cd7a7bc30e145435f", size = 168021, upload-time = "2026-12-22T07:24:45.659Z" },
-]
-
-[[package]]
-name = "pyopenssl"
-version = "26.5.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "cryptography" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ae/f8/288355ae9e0b7e21b600807009cc3494bc90234c643b75c400ec51e9060a/pyopenssl-26.5.1.tar.gz", hash = "sha256:390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa", size = 184229, upload-time = "2026-12-02T04:08:55.362Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7b/8e/39d2bdd0bf6fb2c454cecacfeeb593f38e3f082d6516d41de72f10b05f37/pyopenssl-26.5.1-py3-none-any.whl", hash = "sha256:4bac4bdf7c4a8004318afbf6291b0a67da0ac5c83c70a277215cd7a846f5df1c", size = 56919, upload-time = "2026-12-02T04:08:53.863Z" },
-]
-
-[[package]]
-name = "service-identity"
-version = "26.1.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "attrs" },
-    { name = "cryptography" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/61/87/ad52e2c582c0f0e7f0a1b86950494c38d67422dc0f5ed9044a5fb9569a49/service_identity-26.1.0.tar.gz", hash = "sha256:6358c52882c96e66ac4a55eb3a72c7dd4a70763f8cc6fa4e70abde2656f4bf3b", size = 42898, upload-time = "2026-05-30T12:04:55.184Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/93/eb/2433e1af4ff903499144de4846569fb3300b816179ae99a03c2f011b666a/service_identity-26.1.0-py3-none-any.whl", hash = "sha256:68c32dadbb69135fb951077677e07cd7f6031020f3a8c8f47a28cda8a0742118", size = 11370, upload-time = "2026-05-30T12:04:53.911Z" },
 ]
 
 [[package]]
