@@ -139,16 +139,20 @@ update_artex() {
 	setnew METEORJSON_VERSION "$(sed -nE 's/^meteorjson==([^ ]+).*/\1/p' "$TMP/meteor.lock")"
 	setnew METEORJSON_ORJSON_VERSION "$(sed -nE 's/^meteorjson-orjson==([^ ]+).*/\1/p' "$TMP/meteor.lock")"
 
-	# Upstream's runtime pip packages (name==version lines in its Dockerfile).
+	# Upstream's runtime pip packages, from its hashed lock. Only the ones the
+	# workflow already carries; the lock also lists transitive dependencies.
 	# Never older than ours: some upstream pins have no CPython 3.14 wheels.
+	raw "$UPSTREAM" "$TAG" requirements-system.lock > "$TMP/system.lock" \
+		|| { echo "ERROR: could not fetch requirements-system.lock at ${TAG}" >&2; exit 1; }
 	local PIP_KEYS=() pk pv cur
 	while IFS=$'\t' read -r pk pv; do
 		pk="$(echo "$pk" | tr 'a-z-' 'A-Z_')_VERSION"
 		cur="$(current "$pk")"
-		[[ -n "$cur" && "$(printf '%s\n%s\n' "$pv" "$cur" | sort -V | tail -1)" == "$cur" ]] && pv="$cur"
+		[[ -n "$cur" ]] || continue
+		[[ "$(printf '%s\n%s\n' "$pv" "$cur" | sort -V | tail -1)" == "$cur" ]] && pv="$cur"
 		setnew "$pk" "$pv"; PIP_KEYS+=("$pk")
-	done < <(sed -nE 's/^[[:space:]]+([A-Za-z0-9_.-]+)==([^ \\]+).*/\1\t\2/p' "$TMP/Dockerfile")
-	[[ ${#PIP_KEYS[@]} -gt 0 ]] || { echo "ERROR: found no pip pins in upstream's Dockerfile" >&2; exit 1; }
+	done < <(sed -nE 's/^([A-Za-z0-9_.-]+)==([^ \\]+).*/\1\t\2/p' "$TMP/system.lock")
+	[[ ${#PIP_KEYS[@]} -gt 0 ]] || { echo "ERROR: found no pip pins in upstream's requirements-system.lock" >&2; exit 1; }
 
 	# bbot's module pins: legba is shipped by us at bbot's version; nuclei must
 	# equal upstream's, or the image build's equality check fails.
