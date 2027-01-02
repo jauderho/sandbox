@@ -18,7 +18,7 @@ env:
   # here is passed to the build as a build-arg (see "Collect build args").
   #
   # ARTEX release (git tag)
-  BUILD_VERSION: "v0.7.2"
+  BUILD_VERSION: "v0.7.3.1"
   #
   # Ours, not upstream's: uv's CPython (3.15 blocked: zstandard has no cp315 wheels)
   PYTHON_VERSION: "3.14"
@@ -29,14 +29,14 @@ env:
   # CVEs); from upstream's requirements-bbot-meteorjson.lock.
   METEORJSON_VERSION: "3.13.0"
   METEORJSON_ORJSON_VERSION: "0.1.0"
-  # Upstream's runtime pip packages, for the image's python3. lxml and pyyaml are
-  # the first releases with CPython 3.14 wheels (upstream pins 5.3.0 and 6.0.2 for 3.12).
-  REQUESTS_VERSION: "2.32.3"
-  BEAUTIFULSOUP4_VERSION: "4.12.3"
-  LXML_VERSION: "6.0.1"
-  URLLIB3_VERSION: "2.2.3"
+  # Upstream's runtime pip packages (requirements-system.lock), for the image's
+  # python3. pyyaml is the first release with CPython 3.14 wheels (upstream: 6.0.2).
+  REQUESTS_VERSION: "2.34.2"
+  BEAUTIFULSOUP4_VERSION: "4.15.0"
+  LXML_VERSION: "6.2.1"
+  URLLIB3_VERSION: "2.8.1"
   PYYAML_VERSION: "6.0.3"
-  JINJA2_VERSION: "3.1.4"
+  JINJA2_VERSION: "3.1.6"
   COLORAMA_VERSION: "0.4.6"
   TQDM_VERSION: "4.67.1"
   PLAYWRIGHT_MCP_VERSION: "0.0.86"
@@ -73,7 +73,7 @@ env:
   LEGBA_SHA256_AMD64: "7a01c975e5329e8f819ca552b9b734102ffbd30f1b6f7739b1cf1108a22eb096"
   LEGBA_SHA256_ARM64: "dd50d37f1d6d7c4e64460816b46d5790223c6a4583fa2230da7bd506f272d9e0"
   # skills/api-recon/scripts/package-lock.json
-  PUPPETEER_CORE_VERSION: "26.0.0"
+  PUPPETEER_CORE_VERSION: "26.3.0"
   #
   REPOSITORY: ${{ github.repository_owner }}/${{ github.workflow }}
 

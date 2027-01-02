@@ -31,7 +31,7 @@ The Dockerfile comments give the details. Re-run the suite before undoing any of
   - The headless shell isn't installed (`--no-shell`), because MCP runs full Chromium headless.
   - `@playwright/test` and `puppeteer-core` (version taken from api-recon's lockfile) are prebuilt and found through `NODE_PATH`.
   - `/usr/bin/chromium` links to that one Chromium.
-- **Upstream parity (v0.7.2).** nuclei-templates are baked in at a pinned tag and commit (public download off), wordlists sit in `/opt/wordlists`, upstream's pip packages are installed at its pins (lxml and pyyaml bumped to the first releases with CPython 3.14 wheels), and the `artex-exec` user (uid 10001) exists. The apt list mirrors upstream's network and cracking tools.
+- **Upstream parity (v0.7.3.1).** nuclei-templates are baked in at a pinned tag and commit (public download off), wordlists sit in `/opt/wordlists`, upstream's pip packages are installed at its pins (pyyaml bumped to the first release with CPython 3.14 wheels), and the `artex-exec` user (uid 10001) exists. The apt list mirrors upstream's network and cracking tools.
 - **No npm/npx.** A `npx`→`bunx` symlink fails, because bun picks its mode from argv0.
 - **Hardening.** There are no setuid binaries. tkinter, Tcl/Tk and IDLE are gone, and so is `fonts-unifont`.
 - **Self-checks.** The runtime stage runs every tool, so a broken image fails CI instead of shipping.
@@ -81,9 +81,9 @@ python3 -I artex/tests/compare.py artex/tests/results/{upstream,aligned}.tsv art
   - The bbot URL count races with gowitness, so only page URLs are checked.
   - Upstream's retirejs errors out, so the check counts FINDINGs.
   - Robots needs `web.spider_distance=1`.
-- Baseline at v0.7.2, with 0 unexpected:
+- Baseline at v0.7.3.1, with 0 unexpected:
   - arm64: 99 match / 21 delta / 6 fixed.
-  - amd64: 93 match / 21 delta / 12 fixed.
+- Last amd64 run was at v0.7.2: 93 match / 21 delta / 12 fixed.
 
 ## Each upstream release
 
